@@ -17,3 +17,6 @@ jobs:
           echo "Event: $GITHUB_EVENT_NAME, ref: $GITHUB_REF"
           sleep 5
           echo "Tests passed!"
+      - name: Expensive tests (merge queue only)
+        if: github.event_name == 'merge_group'
+        run: sleep 60
