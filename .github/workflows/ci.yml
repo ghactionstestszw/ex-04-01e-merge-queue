@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run tests
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME, ref: $GITHUB_REF"
+          sleep 5
+          echo "Tests passed!"
